@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #dff0fb 0%, #b8dcf5 40%, #cce8fa 100%);
+      overflow: hidden;
+    }
+
+    /* Soft background orbs for depth */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    body::before {
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, #a0d4f5, transparent 70%);
+      top: -100px; left: -100px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #bde8ff, transparent 70%);
+      bottom: -80px; right: -80px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 52px 56px;
+      max-width: 480px;
+      width: calc(100% - 40px);
+      text-align: center;
+      box-shadow:
+        0 4px 24px rgba(30, 100, 160, 0.08),
+        0 1px 4px rgba(30, 100, 160, 0.06),
+        inset 0 1px 0 rgba(255,255,255,0.95);
+      animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .book-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, #3a9fd5, #1d7ab8);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(29, 122, 184, 0.28);
+      animation: rise 0.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .book-icon svg {
+      width: 28px; height: 28px; fill: white;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem;
+      color: #1a4a6e;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      animation: rise 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: #5a8aaa;
+      font-weight: 300;
+      margin-bottom: 32px;
+      animation: rise 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      background: rgba(29, 122, 184, 0.12);
+      border-radius: 99px;
+      height: 6px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      animation: rise 0.6s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #3a9fd5, #1d7ab8);
+      animation: fill 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      box-shadow: 0 0 8px rgba(58, 159, 213, 0.5);
+    }
+    @keyframes fill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    .redirect-note {
+      font-size: 0.82rem;
+      color: #7aafc8;
+      font-weight: 300;
+      animation: rise 0.6s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .manual-link {
+      display: inline-block;
+      margin-top: 22px;
+      font-size: 0.85rem;
+      color: #1d7ab8;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(29, 122, 184, 0.3);
+      padding-bottom: 1px;
+      transition: border-color 0.2s, color 0.2s;
+      animation: rise 0.6s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .manual-link:hover {
+      color: #1560a0;
+      border-color: #1560a0;
+    }
+
+    .error-card {
+      background: rgba(255, 240, 240, 0.85);
+      border-color: rgba(220, 100, 100, 0.3);
+    }
+    .error-card h1 { color: #8b2020; }
+    .error-card .subtitle { color: #b05050; }
+    .error-card .book-icon {
+      background: linear-gradient(135deg, #e07070, #c04040);
+      box-shadow: 0 8px 20px rgba(192, 64, 64, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="book-icon">
+    <!-- Book SVG icon -->
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H14a1 1 0 0 1-1-1V3.5zM8 12h8v1.5H8V12zm0 3h8v1.5H8V15zm0-6h3v1.5H8V9z"/>
+    </svg>
+  </div>
+  <h1 id="book-title">Taking you to Amazon…</h1>
+  <p class="subtitle" id="subtitle">Preparing your book</p>
+  <div class="progress-track">
+    <div class="progress-fill"></div>
+  </div>
+  <p class="redirect-note">You'll be redirected automatically in a moment.</p>
+  <a href="#" class="manual-link" id="manual-link">Click here if not redirected</a>
+</div>
+
+<script>
+(function() {
+  // ── Parse URL parameters ───────────────────────────────────────────────────
+  const params = new URLSearchParams(window.location.search);
+
+  const pixelId     = params.get('pid');       // Facebook Pixel ID
+  const contentName = params.get('cn');        // Book/product name
+  const contentType = params.get('ct') || 'product'; // content_type
+  const contentId   = params.get('cid');       // ASIN or product ID
+  const amazonUrl   = params.get('url');       // Destination Amazon URL
+
+  // ── Validate required params ───────────────────────────────────────────────
+  if (!pixelId || !amazonUrl) {
+    const card = document.getElementById('card');
+    card.classList.add('error-card');
+    document.getElementById('book-title').textContent = 'Configuration Error';
+    document.getElementById('subtitle').textContent =
+      'Missing required parameters: pid and url are required.';
+    document.querySelector('.progress-track').style.display = 'none';
+    document.querySelector('.redirect-note').style.display = 'none';
+    document.getElementById('manual-link').style.display = 'none';
+    return;
+  }
+
+  // ── Decode URL and update UI ───────────────────────────────────────────────
+  const decodedUrl  = decodeURIComponent(amazonUrl);
+  const decodedName = contentName ? decodeURIComponent(contentName) : 'your book';
+
+  document.getElementById('book-title').textContent =
+    'Taking you to Amazon\u2026';
+  document.getElementById('subtitle').textContent =
+    decodeURIComponent(decodedName);
+  document.getElementById('manual-link').href = decodedUrl;
+
+  // ── Inject and fire Facebook Pixel ────────────────────────────────────────
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;
+    n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+  }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', pixelId);
+  fbq('track', 'PageView');
+
+  // Fire ViewContent event with product details
+  const eventData = { content_type: contentType };
+  if (contentName) eventData.content_name = decodeURIComponent(contentName);
+  if (contentId)   eventData.content_ids  = [contentId];
+
+  fbq('track', 'ViewContent', eventData);
+
+  // ── Redirect after short delay (allows pixel to fire) ─────────────────────
+  setTimeout(function() {
+    window.location.replace(decodedUrl);
+  }, 2300);
+
+})();
+</script>
+
+</body>
+</html>
